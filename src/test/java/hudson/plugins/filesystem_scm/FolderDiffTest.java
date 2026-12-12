@@ -50,6 +50,14 @@ class FolderDiffTest {
         createFile(dst, folderFilePath);
         createFile(dst, rootFilePath);
 
+        // Put all files clearly in the past to avoid a race with the last build time
+        // on file systems with sub-millisecond timestamps (e.g. APFS)
+        long past = System.currentTimeMillis() - ONE_MINUTE;
+        for (String path : List.of(subfolderFilePath, folderFilePath, rootFilePath)) {
+            assertTrue(new File(src, path).setLastModified(past));
+            assertTrue(new File(dst, path).setLastModified(past));
+        }
+
         currentTestExecutionTime = System.currentTimeMillis();
     }
 
@@ -112,7 +120,7 @@ class FolderDiffTest {
         expected.add(new Entry(folderFilePath, FolderDiff.Entry.Type.MODIFIED));
         expected.add(new Entry(rootFilePath, FolderDiff.Entry.Type.MODIFIED));
         expected.add(new Entry(subfolderFilePath, FolderDiff.Entry.Type.MODIFIED));
-        assertMarkAsNewOrModified(expected, currentTestExecutionTime - ONE_MINUTE, src, dst);
+        assertMarkAsNewOrModified(expected, currentTestExecutionTime - 2 * ONE_MINUTE, src, dst);
     }
 
     @Test
