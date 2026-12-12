@@ -148,7 +148,7 @@ public class Changelog extends hudson.scm.ChangeLogSet.Entry {
 	 * @author Sam NG
 	 *
 	 */
-	public static class Path implements hudson.scm.ChangeLogSet.AffectedFile {
+	public static final class Path implements hudson.scm.ChangeLogSet.AffectedFile {
 		
 		/** The filepath of the modified file
 		 * 
